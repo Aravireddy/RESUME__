@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ravi Annapureddy — Finance & FinOps Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;cursor:none!important}
+html{scroll-behavior:smooth}
+body{background:#06090f;color:#d4c9b0;font-family:'IBM Plex Mono',monospace;overflow-x:hidden}
+:root{--bg:#06090f;--bg2:#080d15;--surface:#0a0f1a;--surface2:#0d1420;--border:#162030;--border2:#1f3050;--gold:#c9a84c;--gold2:#e8c97a;--silver:#8a9bb5;--text:#d4c9b0;--muted:#4a5a72;--card:#080d18;--nav-h:68px;--red:#c0392b;--green:#27ae60}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* ── CURSOR ── */
+.cdot{position:fixed;top:0;left:0;width:28px;height:34px;pointer-events:none;z-index:9999;will-change:transform}
+.cdot svg{width:100%;height:100%;filter:drop-shadow(0 0 6px rgba(201,168,76,.9)) drop-shadow(0 0 14px rgba(201,168,76,.5));transition:filter .15s}
+.cring{position:fixed;top:0;left:0;width:56px;height:56px;border:2px solid rgba(201,168,76,.55);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s,background .25s;will-change:transform;box-shadow:0 0 20px rgba(201,168,76,.15),inset 0 0 20px rgba(201,168,76,.04)}
+.ctrail{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:9997;opacity:0;will-change:transform,opacity}
+body.chover .cdot svg{filter:drop-shadow(0 0 10px rgba(232,201,122,1)) drop-shadow(0 0 22px rgba(232,201,122,.6))}
+body.chover .cring{width:80px;height:80px;border-color:var(--gold);background:rgba(201,168,76,.04);box-shadow:0 0 32px rgba(201,168,76,.2)}
+body.cclick .cring{width:36px;height:36px;border-color:var(--gold2)}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(6,9,15,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 2px 40px rgba(201,168,76,.06)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.3rem;letter-spacing:.06em;color:var(--gold)}
+.nav-logo span{color:var(--silver);font-weight:300}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--muted);text-decoration:none;transition:color .2s;position:relative;padding-bottom:4px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .25s}
+.nav-links a:hover{color:var(--gold)}.nav-links a:hover::after{width:100%}
+.nav-edit{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;padding:10px 26px;background:transparent;color:var(--gold);border:none;position:relative;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:color .25s}
+.nav-edit::before{content:'';position:absolute;inset:0;border:1px solid var(--gold);clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:background .25s}
+.nav-edit:hover::before{background:var(--gold)}.nav-edit:hover{color:var(--bg)}
+.hburg{display:none;flex-direction:column;gap:5px;background:none;border:none}
+.hburg span{width:24px;height:1.5px;background:var(--silver)}
+
+/* ── TICKER ── */
+.ticker{position:fixed;top:var(--nav-h);left:0;right:0;z-index:99;height:28px;background:var(--surface);border-bottom:1px solid var(--border);overflow:hidden;display:flex;align-items:center}
+.tick-inner{display:flex;gap:48px;align-items:center;white-space:nowrap;animation:tickanim 32s linear infinite;font-size:.58rem;letter-spacing:.08em}
+.ts{color:var(--silver)}.tv{color:var(--text)}.tu{color:var(--green)}
+@keyframes tickanim{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav-h) + 28px + 80px) 24px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 50%,black 30%,transparent 100%);mask-image:radial-gradient(ellipse 90% 80% at 50% 50%,black 30%,transparent 100%)}
+.hero-glow{position:absolute;width:700px;height:500px;background:radial-gradient(ellipse,rgba(201,168,76,.06) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hcorner{position:absolute;width:120px;height:120px;border:1px solid var(--border2);pointer-events:none}
+.hcorner.tl{top:80px;left:48px;border-right:none;border-bottom:none}
+.hcorner.tr{top:80px;right:48px;border-left:none;border-bottom:none}
+.hcorner.bl{bottom:60px;left:48px;border-right:none;border-top:none}
+.hcorner.br{bottom:60px;right:48px;border-left:none;border-top:none}
+.hero-eb{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;font-weight:500;color:var(--gold);margin-bottom:22px;animation:fadeUp .8s ease .1s both;display:flex;align-items:center;gap:14px}
+.hero-eb::before,.hero-eb::after{content:'';width:40px;height:1px;background:var(--gold);opacity:.5}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,10vw,8rem);font-weight:300;line-height:.88;letter-spacing:.02em;color:var(--text);animation:fadeUp .8s ease .25s both}
+.hero-name strong{display:block;font-weight:700;color:var(--gold2);font-size:.55em;letter-spacing:.15em;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;margin-top:8px}
+.hero-div{width:60px;height:1px;background:var(--gold);opacity:.6;margin:28px auto;animation:fadeUp .8s ease .38s both}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--silver);line-height:1.8;max-width:520px;animation:fadeUp .8s ease .45s both;font-style:italic}
+.hero-cta{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s ease .58s both}
+
+/* ── BUTTONS ── */
+.btn-p{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;font-weight:600;padding:14px 40px;background:var(--gold);color:var(--bg);border:none;transition:all .25s;clip-path:polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%)}
+.btn-p:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,.35)}
+.btn-o{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;font-weight:600;padding:14px 40px;background:transparent;color:var(--silver);border:none;position:relative;clip-path:polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%);transition:color .25s}
+.btn-o::before{content:'';position:absolute;inset:0;border:1px solid var(--border2);clip-path:polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%);transition:border-color .25s}
+.btn-o:hover{color:var(--gold)}.btn-o:hover::before{border-color:var(--gold)}
+
+/* ── SECTIONS ── */
+.sec{padding:60px 0}
+.sec-in{max-width:1100px;margin:0 auto;padding:0 52px}
+.sec-eb{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;font-weight:500;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.sec-eb::before{content:'';width:28px;height:1px;background:var(--gold)}
+.sec-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.2rem,4.5vw,3.5rem);line-height:1.05;margin-bottom:36px;color:var(--text)}
+.sec-title em{font-style:italic;color:var(--gold2)}
+
+/* ── SKILL CARDS ── */
+.skgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.skwrap{perspective:1000px;height:220px}
+.skcard{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.23,1,.32,1)}
+.skcard.flipped{transform:rotateY(180deg)!important}
+.skfront,.skback{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:28px;border:1px solid var(--border);background:var(--card);overflow:hidden}
+.skfront{display:flex;flex-direction:column;justify-content:space-between}
+.skfront::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.05) 0%,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.skfront::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform .4s ease;pointer-events:none}
+.skwrap:hover .skfront::before{opacity:1}
+.skwrap:hover .skfront::after{transform:scaleX(1)}
+.skback{transform:rotateY(180deg);background:var(--surface2);border-color:var(--gold);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.skicon{font-size:1.8rem;margin-bottom:10px}
+.skname{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin-bottom:6px}
+.skdesc{font-size:.68rem;color:var(--muted);line-height:1.75}
+.sklbar{height:1px;background:var(--border2);overflow:hidden;margin-top:auto}
+.sklfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.skpct{font-size:.58rem;color:var(--gold);margin-top:6px;letter-spacing:.15em}
+.skbpct{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;color:var(--gold);line-height:1}
+.skbpct span{font-size:1.4rem}
+.skblbl{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--silver)}
+.skbbar{width:80%;height:2px;background:var(--border2);overflow:hidden}
+.skbbfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:width 1.2s cubic-bezier(.22,1,.36,1) .2s}
+.skfhint{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* ── EXPERIENCE ── */
+.expitem{display:grid;grid-template-columns:160px 1fr;gap:28px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px dashed var(--border2)}
+.expitem:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.expmeta{text-align:right}
+.expdate{font-size:.6rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+.expcmp{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;color:var(--gold);margin-top:8px;letter-spacing:.05em}
+.exptitle{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.35rem;color:var(--text);margin-bottom:10px}
+.expdesc{font-size:.72rem;color:var(--silver);line-height:1.85;margin-bottom:14px}
+.exptags{display:flex;flex-wrap:wrap;gap:6px}
+.exptag{font-family:'Barlow Condensed',sans-serif;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;border:1px solid var(--border2);color:var(--muted);clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)}
+
+/* ── RESUME ── */
+.resumesec{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.rcenter{display:flex;flex-direction:column;align-items:center;gap:28px}
+.rpaper{width:100%;max-width:800px;background:#faf7f1;color:#111;padding:56px 60px;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 1px rgba(201,168,76,.2);position:relative;font-family:'IBM Plex Mono',monospace}
+.rpaper::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#c9a84c,#e8c97a,#c9a84c)}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid #111}
+.rname{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:2.4rem;line-height:.92;color:#0a0a0a}
+.rname span{display:block;font-weight:300;font-style:italic;color:#8a6c20;font-size:.6em;letter-spacing:.08em}
+.rtitle{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:#6a6050;margin-top:8px}
+.rcontact{text-align:right;font-size:.6rem;line-height:2;color:#7a7060}
+.rcontact a{color:#8a6c20;text-decoration:none}
+.rsec{margin-bottom:22px}
+.rslabel{font-family:'Barlow Condensed',sans-serif;font-size:.56rem;letter-spacing:.35em;text-transform:uppercase;color:#8a6c20;margin-bottom:10px;font-weight:600;display:flex;align-items:center;gap:10px}
+.rslabel::after{content:'';flex:1;height:1px;background:#d4c9a8}
+.rsum{font-family:'Cormorant Garamond',serif;font-size:1rem;line-height:1.7;border-left:2px solid #c9a84c;padding-left:14px;color:#1a1a1a;font-style:italic}
+.rjob{display:grid;grid-template-columns:120px 1fr;gap:14px;margin-bottom:16px}
+.rjmeta{text-align:right}
+.rjdate{font-size:.54rem;letter-spacing:.1em;color:#8a8070;text-transform:uppercase}
+.rjcmp{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;color:#8a6c20;margin-top:2px}
+.rjt{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:.95rem;margin-bottom:4px;color:#0a0a0a}
+.rjd{font-size:.65rem;line-height:1.75;color:#2a2a2a}
+.rtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.rtag{font-family:'Barlow Condensed',sans-serif;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border:1px solid #d4c9a8;color:#8a8070;background:#f0ece0}
+.rskrow{display:flex;gap:24px;flex-wrap:wrap}
+.rskgrp h4{font-family:'Barlow Condensed',sans-serif;font-size:.54rem;letter-spacing:.25em;text-transform:uppercase;color:#8a6c20;margin-bottom:4px;font-weight:600}
+.rskgrp p{font-size:.62rem;line-height:1.8;color:#2a2a2a}
+.redu{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #d4c9a8}
+.redu:last-child{border-bottom:none}
+.redudeg{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:.88rem;color:#0a0a0a}
+.redusc{font-size:.6rem;color:#7a7060;margin-top:1px}
+.reduyr{font-family:'Barlow Condensed',sans-serif;font-size:.56rem;color:#8a6c20;align-self:center}
+.dlbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dlnote{font-size:.62rem;color:var(--muted);letter-spacing:.1em}
+
+/* ── CONTACT ── */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.citem{padding:28px;background:var(--card);border:1px solid var(--border);transition:transform .3s cubic-bezier(.23,1,.32,1),border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
+.citem::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.citem::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(201,168,76,.07) 0%,transparent 70%);opacity:0;transition:opacity .3s}
+.citem:hover{transform:translateY(-6px);border-color:var(--border2);box-shadow:0 20px 48px rgba(0,0,0,.4)}
+.citem:hover::before{transform:scaleX(1)}.citem:hover::after{opacity:1}
+.cicon{font-size:1.6rem;margin-bottom:12px;position:relative;z-index:1}
+.clbl{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;font-weight:500;color:var(--muted);margin-bottom:5px;position:relative;z-index:1}
+.cval{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1rem;color:var(--gold);word-break:break-all;position:relative;z-index:1;transition:color .2s}
+.citem:hover .cval{color:var(--gold2)}
+
+/* ── MODAL ── */
+.movl{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.movl.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border2);width:100%;max-width:580px;max-height:90vh;overflow-y:auto;padding:44px;position:relative;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.mcls{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--muted);font-size:1.2rem;transition:color .2s}
+.mcls:hover{color:var(--gold)}
+.mtit{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.6rem;margin-bottom:5px;color:var(--text)}
+.msub{font-size:.65rem;color:var(--muted);margin-bottom:26px}
+.fg{margin-bottom:14px}
+.fl{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;font-weight:500;color:var(--muted);display:block;margin-bottom:6px}
+.fi,.fta{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:.75rem;padding:11px 13px;outline:none;transition:border-color .2s;resize:vertical}
+.fi:focus,.fta:focus{border-color:var(--gold)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.factions{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.pwprompt{text-align:center}
+.pwicon{font-size:2.4rem;margin-bottom:14px}
+.pwerr{color:var(--red);font-size:.65rem;margin-top:8px;display:none}
+.estit{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;padding:8px 0;border-bottom:1px solid var(--border2);margin:18px 0 12px;color:var(--gold)}
+.estep{display:none}.estep.active{display:block}
+.expbox{border:1px solid var(--border2);padding:14px;margin-bottom:12px}
+.exphdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.expnum{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.rmbtn{background:none;border:none;color:var(--muted);font-size:.8rem;padding:2px 8px}
+.rmbtn:hover{color:var(--red)}
+
+/* ── ANIM ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.site-footer{text-align:center;padding:28px 20px;border-top:1px solid var(--border);font-family:'Barlow Condensed',sans-serif;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+
+@media(max-width:768px){
+  .nav{padding:0 20px}.nav-links,.nav-edit{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:var(--bg);padding:40px 24px;gap:28px;z-index:99}
+  .nav-links.open a{font-size:1.1rem}.hburg{display:flex}
+  .hcorner{display:none}.sec-in{padding:0 20px}
+  .rpaper{padding:28px 18px}.rh{flex-direction:column;gap:14px}.rcontact{text-align:left}
+  .rjob{grid-template-columns:1fr}.rjmeta{text-align:left}
+  .cgrid,.skgrid{grid-template-columns:1fr}
+  .expitem{grid-template-columns:1fr}.expmeta{text-align:left}
+  .fr{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cdot" id="CD">
+  <svg viewBox="0 0 24 28" fill="none"><path d="M4 2L4 22L8.5 17.5L12 25L14.5 23.5L11 16.5L18 16.5L4 2Z" fill="#c9a84c" stroke="#e8c97a" stroke-width="1" stroke-linejoin="round"/></svg>
+</div>
+<div class="cring" id="CR"></div>
+<div class="ctrail" id="ct0"></div><div class="ctrail" id="ct1"></div><div class="ctrail" id="ct2"></div>
+<div class="ctrail" id="ct3"></div><div class="ctrail" id="ct4"></div><div class="ctrail" id="ct5"></div>
+<div class="ctrail" id="ct6"></div><div class="ctrail" id="ct7"></div><div class="ctrail" id="ct8"></div><div class="ctrail" id="ct9"></div>
+
+<!-- NAV -->
+<nav class="nav" id="NAV">
+  <div class="nav-logo" onclick="go('hero')">Ravi<span>.finance</span></div>
+  <ul class="nav-links" id="NL">
+    <li><a href="#" onclick="go('hero');return false;">Home</a></li>
+    <li><a href="#" onclick="go('skills');return false;">Skills</a></li>
+    <li><a href="#" onclick="go('experience');return false;">Experience</a></li>
+    <li><a href="#" onclick="go('resume');return false;">Resume</a></li>
+    <li><a href="#" onclick="go('contact');return false;">Contact</a></li>
+  </ul>
+  <button class="nav-edit" onclick="openModal()">Edit Resume</button>
+  <button class="hburg" onclick="document.getElementById('NL').classList.toggle('open')" aria-label="menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker"><div class="tick-inner" id="TK"></div></div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div><div class="hero-glow"></div>
+  <div class="hcorner tl"></div><div class="hcorner tr"></div><div class="hcorner bl"></div><div class="hcorner br"></div>
+  <div class="hero-eb">Open to AP &amp; FinOps Opportunities</div>
+  <h1 class="hero-name" id="HN">Ravi<strong>Accounts Payable · FinOps · Finance</strong></h1>
+  <div class="hero-div"></div>
+  <p class="hero-sub" id="HS">Hyderabad, Telangana &nbsp;·&nbsp; raviannapureddy06@gmail.com</p>
+  <div class="hero-cta">
+    <button class="btn-p" onclick="go('resume')">View Resume</button>
+    <button class="btn-o" onclick="go('contact')">Get In Touch</button>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="sec-in">
+    <p class="sec-eb">Core Competencies</p>
+    <h2 class="sec-title">Skills &amp; <em>Expertise</em></h2>
+    <div class="skgrid" id="SKG"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experience" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="sec-in">
+    <p class="sec-eb">Career History</p>
+    <h2 class="sec-title">Work <em>Experience</em></h2>
+    <div id="EXL"></div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section class="sec resumesec" id="resume">
+  <div class="sec-in">
+    <p class="sec-eb">The Document</p>
+    <h2 class="sec-title">My <em>Resume</em></h2>
+    <div class="rcenter">
+      <div class="rpaper">
+        <div class="rh">
+          <div>
+            <div class="rname" id="RN">Ravi<span>Annapureddy</span></div>
+            <div class="rtitle" id="RT">Accounts Payable | Invoice Processing | FinOps Operations</div>
+          </div>
+          <div class="rcontact" id="RC">
+            <div>+91 9705981180</div>
+            <div><a href="mailto:raviannapureddy06@gmail.com">raviannapureddy06@gmail.com</a></div>
+            <div>Hyderabad, Telangana</div>
+            <div>linkedin.com/in/raviannapureddy</div>
+            <div><a href="https://github.com/Aravireddy" target="_blank">github.com/Aravireddy</a></div>
+          </div>
+        </div>
+        <div class="rsec">
+          <div class="rslabel">Professional Summary</div>
+          <p class="rsum" id="RS">Detail-oriented Accounts Payable professional with 1 year of hands-on experience in end-to-end invoice processing, 2-way &amp; 3-way PO matching, vendor coordination, and ERP-based reconciliation at Deloitte Hyderabad. Proven ability to manage high-volume AP transactions with accuracy, SLA adherence, and exception resolution. B.Com (Computers) graduate, currently pursuing MBA in Finance (NMIMS). Equipped with strong SAP/Oracle functional exposure and advanced MS Excel skills for MIS reporting and AP dashboards.</p>
+        </div>
+        <div class="rsec">
+          <div class="rslabel">Work Experience</div>
+          <div id="RE"></div>
+        </div>
+        <div class="rsec">
+          <div class="rslabel">Key Skills</div>
+          <div class="rskrow">
+            <div class="rskgrp"><h4>Accounts Payable</h4><p>Invoice Processing (PO &amp; Non-PO) · 2-Way &amp; 3-Way Matching · AP Aging · GRIR Reconciliation · Exception Handling</p></div>
+            <div class="rskgrp"><h4>ERP &amp; Systems</h4><p>SAP (Functional) · Oracle (Functional) · Invoice Workflow Tools · Document Management</p></div>
+            <div class="rskgrp"><h4>MS Excel</h4><p>VLOOKUP · XLOOKUP · Pivot Tables · IF · SUMIFS · MIS Dashboards</p></div>
+            <div class="rskgrp"><h4>Compliance</h4><p>SOP Adherence · SLA/TAT Management · Internal Controls · Month-End Close · Audit Documentation</p></div>
+            <div class="rskgrp"><h4>Web Dev &amp; AI</h4><p>HTML5 · CSS3 · React · Anthropic AI Certificate</p></div>
+          </div>
+        </div>
+        <div class="rsec">
+          <div class="rslabel">Strengths</div>
+          <p style="font-size:.65rem;line-height:1.8;color:#2a2a2a">Strong attention to detail · Process-oriented &amp; compliance-driven · Quick learner · Adaptable to new ERP tools · Collaborative team player · Effective communicator</p>
+        </div>
+        <div class="rsec">
+          <div class="rslabel">Education</div>
+          <div class="redu"><div><div class="redudeg">MBA – Finance (Pursuing)</div><div class="redusc">NMIMS – Narsee Monjee Institute of Management Studies</div></div><div class="reduyr">2025–Present</div></div>
+          <div class="redu"><div><div class="redudeg">Bachelor of Commerce – B.Com (Computers)</div><div class="redusc">Acharya Nagarjuna University, Guntur</div></div><div class="reduyr">2023</div></div>
+        </div>
+      </div>
+      <div class="dlbar">
+        <span class="dlnote">↓ Opens print dialog — choose "Save as PDF"</span>
+        <button class="btn-p" onclick="dlPDF()">⬇ Download PDF Resume</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="sec-in">
+    <p class="sec-eb">Let's Connect</p>
+    <h2 class="sec-title">Get In <em>Touch</em></h2>
+    <div class="cgrid">
+      <div class="citem" onclick="location='mailto:raviannapureddy06@gmail.com'"><div class="cicon">✉️</div><div class="clbl">Email</div><div class="cval">raviannapureddy06@gmail.com</div></div>
+      <div class="citem"><div class="cicon">📞</div><div class="clbl">Phone</div><div class="cval">+91 9705981180</div></div>
+      <div class="citem"><div class="cicon">📍</div><div class="clbl">Location</div><div class="cval">Hyderabad, Telangana</div></div>
+      <div class="citem" onclick="window.open('https://linkedin.com/in/raviannapureddy','_blank')"><div class="cicon">🔗</div><div class="clbl">LinkedIn</div><div class="cval">linkedin.com/in/raviannapureddy</div></div>
+      <div class="citem" onclick="window.open('https://github.com/Aravireddy','_blank')"><div class="cicon">🐙</div><div class="clbl">GitHub</div><div class="cval">github.com/Aravireddy</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">© 2025 &nbsp;·&nbsp; Ravi Annapureddy &nbsp;·&nbsp; Accounts Payable &amp; FinOps Professional &nbsp;·&nbsp; Hyderabad, India</footer>
+
+<!-- MODAL -->
+<div class="movl" id="MOV">
+  <div class="modal">
+    <button class="mcls" onclick="closeModal()">✕</button>
+    <div class="estep active" id="SPW">
+      <div class="pwprompt">
+        <div class="pwicon">🔐</div>
+        <div class="mtit">Admin Access</div>
+        <div class="msub">Enter password to edit resume</div>
+        <div class="fg"><input class="fi" type="password" id="PWI" placeholder="Password…" onkeydown="if(event.key==='Enter')checkPw()"/><div class="pwerr" id="PWE">Incorrect password.</div></div>
+        <div style="display:flex;gap:10px;justify-content:center">
+          <button class="btn-p" onclick="checkPw()">Unlock</button>
+          <button class="btn-o" onclick="closeModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div class="estep" id="SED">
+      <div class="mtit">Edit Resume</div>
+      <div class="msub">Changes update live on page.</div>
+      <div class="estit">Basic Info</div>
+      <div class="fr">
+        <div class="fg"><label class="fl">First Name</label><input class="fi" id="EFN" value="Ravi"/></div>
+        <div class="fg"><label class="fl">Last Name</label><input class="fi" id="ELN" value="Annapureddy"/></div>
+      </div>
+      <div class="fg"><label class="fl">Job Title</label><input class="fi" id="ETI" value="Accounts Payable | Invoice Processing | FinOps Operations"/></div>
+      <div class="fg"><label class="fl">Summary</label><textarea class="fta" id="ESU" rows="4">Detail-oriented Accounts Payable professional with 1 year of hands-on experience in end-to-end invoice processing, 2-way &amp; 3-way PO matching, vendor coordination, and ERP-based reconciliation at Deloitte Hyderabad. Proven ability to manage high-volume AP transactions with accuracy, SLA adherence, and exception resolution. B.Com (Computers) graduate, currently pursuing MBA in Finance (NMIMS).</textarea></div>
+      <div class="estit">Contact</div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" id="EEM" value="raviannapureddy06@gmail.com"/></div>
+      <div class="fg"><label class="fl">Phone</label><input class="fi" id="EPH" value="+91 9705981180"/></div>
+      <div class="fg"><label class="fl">Location</label><input class="fi" id="ELO" value="Hyderabad, Telangana"/></div>
+      <div class="fg"><label class="fl">LinkedIn</label><input class="fi" id="ELI" value="linkedin.com/in/raviannapureddy"/></div>
+      <div class="fg"><label class="fl">GitHub</label><input class="fi" id="EGH" value="github.com/Aravireddy"/></div>
+      <div class="estit">Work Experience</div>
+      <div id="EEL"></div>
+      <button class="btn-o" style="width:100%;margin-bottom:12px" onclick="addExp()">+ Add Experience</button>
+      <div class="factions">
+        <button class="btn-p" onclick="saveAll()">Save Changes</button>
+        <button class="btn-o" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── DATA ── */
+const SKILLS=[
+  {icon:"📄",name:"Invoice Processing",desc:"End-to-end PO-based & Non-PO invoice validation, SOP compliance, and lifecycle management.",pct:95},
+  {icon:"🔁",name:"2-Way & 3-Way Matching",desc:"PO, GRN, and Vendor Invoice matching to verify pricing, quantities and approval before payment.",pct:93},
+  {icon:"🏦",name:"ERP – SAP / Oracle",desc:"Functional exposure to SAP and Oracle for invoice posting, AP workflow, and document tracking.",pct:80},
+  {icon:"📊",name:"MS Excel & MIS",desc:"VLOOKUP, XLOOKUP, Pivot Tables, SUMIFS — AP dashboards, aging reports and MIS reporting.",pct:90},
+  {icon:"⚖️",name:"Compliance & Controls",desc:"SOP adherence, SLA/TAT management, AP internal controls, exception handling, audit documentation.",pct:88},
+  {icon:"🗂️",name:"Vendor Coordination",desc:"Coordinating with vendors and procurement/finance teams to resolve invoice holds and disputes.",pct:85},
+  {icon:"🌐",name:"HTML & CSS",desc:"Semantic HTML5, responsive layouts, Flexbox, Grid, animations and modern CSS styling.",pct:75},
+  {icon:"⚛️",name:"React",desc:"Component-based UI development, hooks (useState, useEffect), props and state management.",pct:62},
+  {icon:"🤖",name:"Anthropic AI Certificate",desc:"Certified in AI fundamentals and prompt engineering via Anthropic's official course programme.",pct:92},
+];
+
+const TICKERS=["AP SLA ▲ 98.5%","INVOICES ▲ HIGH VOLUME","ERP ▲ SAP · ORACLE","DELOITTE USI ▲ 2025–PRESENT","EXCEL ▲ ADVANCED","3-WAY MATCH ▲ CERTIFIED","MBA FINANCE ▲ NMIMS","GITHUB ▲ Aravireddy","HTML & CSS ▲ PROFICIENT","REACT ▲ LEARNING","ANTHROPIC AI ▲ CERTIFIED"];
+
+const PASS="Ravi@2025";
+
+let EXPS=[{
+  title:"FinOps Associate – Disputes & Invoice Management",
+  company:"Deloitte USI",
+  date:"2025 – Present",
+  desc:"Processed and validated PO-based and Non-PO vendor invoices ensuring accuracy, completeness, and full SOP compliance. Executed 2-way and 3-way invoice matching (PO, GRN, Vendor Invoice) to verify pricing, quantities, and approval before payment release. Reviewed invoices for pricing variances, quantity mismatches, GST/tax discrepancies, and missing authorization — resolved exceptions within defined TAT. Coordinated with vendors and internal procurement/finance stakeholders to resolve invoice holds, disputes, and payment-related queries. Supported AP reconciliation and invoice posting for timely and accurate vendor payments. Maintained AP aging reports, trackers, and MIS dashboards using MS Excel (VLOOKUP, XLOOKUP, Pivot Tables, SUMIFS, IF). Ensured strict adherence to SLAs, internal controls, and audit-ready documentation. Assisted in month-end close activities including clearing open AP line items. Worked within SAP/Oracle (functional) and ticketing/workflow tools for invoice tracking and case management.",
+  tags:["Invoice Processing","2-Way/3-Way Matching","SAP","Oracle","MS Excel","AP Reconciliation","GRIR","SLA Management"]
+}];
+
+/* ── CURSOR ── */
+const CD=document.getElementById('CD'),CR=document.getElementById('CR');
+const CT=Array.from({length:10},(_,i)=>document.getElementById('ct'+i));
+let mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
+const tp=Array.from({length:10},()=>({x:mx,y:my}));
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,input,textarea,select'))document.body.classList.add('chover')});
+document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,input,textarea,select'))document.body.classList.remove('chover')});
+window.addEventListener('mousedown',()=>document.body.classList.add('cclick'));
+window.addEventListener('mouseup',()=>document.body.classList.remove('cclick'));
+(function loop(){
+  requestAnimationFrame(loop);
+  CD.style.transform=`translate(${mx}px,${my}px)`;
+  rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
+  CR.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+  tp[0].x+=(mx-tp[0].x)*.3;tp[0].y+=(my-tp[0].y)*.3;
+  for(let i=1;i<10;i++){tp[i].x+=(tp[i-1].x-tp[i].x)*.28;tp[i].y+=(tp[i-1].y-tp[i].y)*.28}
+  CT.forEach((el,i)=>{
+    const p=1-i/10,sz=8*p;
+    el.style.transform=`translate(${tp[i].x}px,${tp[i].y}px) translate(-50%,-50%)`;
+    el.style.width=sz+'px';el.style.height=sz+'px';
+    el.style.opacity=.45*p;
+    el.style.background=i%2===0?'#c9a84c':'#e8c97a';
+  });
+})();
+
+/* ── NAV ── */
+window.addEventListener('scroll',()=>document.getElementById('NAV').classList.toggle('scrolled',scrollY>30));
+function go(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(68+28+8),behavior:'smooth'});
+  document.getElementById('NL').classList.remove('open');
+}
+
+/* ── TICKER ── */
+(()=>{
+  const all=[...TICKERS,...TICKERS];
+  document.getElementById('TK').innerHTML=all.map(t=>`<span style="display:flex;align-items:center;gap:8px"><span class="ts">${t}</span><span style="color:#1f3050;margin-left:4px">|</span></span>`).join('');
+})();
+
+/* ── SKILLS ── */
+function buildSkills(){
+  const g=document.getElementById('SKG');
+  if(!g)return;
+  g.innerHTML=SKILLS.map((sk,i)=>`
+    <div class="skwrap" id="sw${i}" data-flipped="0" onclick="flipCard(${i})">
+      <div class="skcard" id="sc${i}">
+        <div class="skfront">
+          <div>
+            <div class="skicon">${sk.icon}</div>
+            <div class="skname">${sk.name}</div>
+            <div class="skdesc">${sk.desc}</div>
+          </div>
+          <div>
+            <div class="sklbar"><div class="sklfill" id="sb${i}"></div></div>
+            <div class="skpct">${sk.pct}% proficiency &nbsp;·&nbsp; click to flip</div>
+          </div>
+        </div>
+        <div class="skback">
+          <div class="skbpct"><span id="sc${i}n">0</span><span>%</span></div>
+          <div class="skblbl">Proficiency Level</div>
+          <div class="skbbar"><div class="skbbfill" id="sbb${i}"></div></div>
+          <div class="skname" style="margin-top:4px">${sk.name}</div>
+          <div class="skfhint">↩ click to flip back</div>
+        </div>
+      </div>
+    </div>`).join('');
+  setTimeout(()=>SKILLS.forEach((_,i)=>{const b=document.getElementById('sb'+i);if(b)b.style.width=SKILLS[i].pct+'%'}),500);
+}
+
+function flipCard(i){
+  const wrap=document.getElementById('sw'+i);
+  const card=document.getElementById('sc'+i);
+  const isFlipped=wrap.dataset.flipped==='1';
+  card.style.transition='transform .65s cubic-bezier(.23,1,.32,1)';
+  card.style.transform='';
+  if(isFlipped){
+    card.classList.remove('flipped');
+    wrap.dataset.flipped='0';
+  } else {
+    card.classList.add('flipped');
+    wrap.dataset.flipped='1';
+    const numEl=document.getElementById('sc'+i+'n');
+    const barEl=document.getElementById('sbb'+i);
+    if(barEl)barEl.style.width=SKILLS[i].pct+'%';
+    const pct=SKILLS[i].pct;
+    let t0=null;
+    (function count(ts){
+      if(!t0)t0=ts;
+      const p=Math.min((ts-t0)/900,1),e=1-Math.pow(1-p,3);
+      if(numEl)numEl.textContent=Math.round(e*pct);
+      if(p<1)requestAnimationFrame(count);
+    })(performance.now());
+  }
+}
+
+// tilt
+document.addEventListener('mousemove',e=>{
+  SKILLS.forEach((_,i)=>{
+    const wrap=document.getElementById('sw'+i);
+    const card=document.getElementById('sc'+i);
+    if(!wrap||!card||wrap.dataset.flipped==='1'){if(card){card.style.transform='';} return;}
+    const r=wrap.getBoundingClientRect();
+    const dx=(e.clientX-(r.left+r.width/2))/(r.width/2);
+    const dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+    if(Math.sqrt(dx*dx+dy*dy)<1.5){
+      card.style.transform=`perspective(800px) rotateX(${dy*-8}deg) rotateY(${dx*8}deg)`;
+      card.style.transition='transform .08s ease';
+    } else {
+      card.style.transform='';
+      card.style.transition='transform .5s ease';
+    }
+  });
+});
+
+/* ── EXPERIENCE ── */
+function buildExp(){
+  const list=document.getElementById('EXL');
+  const rexp=document.getElementById('RE');
+  if(list) list.innerHTML=EXPS.map(ex=>`
+    <div class="expitem reveal">
+      <div class="expmeta">
+        <div class="expdate">${ex.date}</div>
+        <div class="expcmp">${ex.company}</div>
+      </div>
+      <div>
+        <div class="exptitle">${ex.title}</div>
+        <div class="expdesc">${ex.desc}</div>
+        <div class="exptags">${ex.tags.map(t=>`<span class="exptag">${t}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+  if(rexp) rexp.innerHTML=EXPS.map(ex=>`
+    <div class="rjob">
+      <div class="rjmeta"><div class="rjdate">${ex.date}</div><div class="rjcmp">${ex.company}</div></div>
+      <div>
+        <div class="rjt">${ex.title}</div>
+        <div class="rjd">${ex.desc}</div>
+        <div class="rtags">${ex.tags.map(t=>`<span class="rtag">${t}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+  // re-observe reveals
+  if(list) list.querySelectorAll('.reveal').forEach(el=>OBS.observe(el));
+}
+
+/* ── SCROLL REVEAL ── */
+const OBS=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');OBS.unobserve(e.target);}});
+},{threshold:0.1});
+
+buildSkills();
+buildExp();
+document.querySelectorAll('.reveal').forEach(el=>OBS.observe(el));
+
+/* ── PDF ── */
+function g(id,fb){const el=document.getElementById(id);return el?el.value:fb;}
+function dlPDF(){
+  const win=window.open('','_blank');
+  if(!win){alert('Please allow popups.');return;}
+  const fn=g('EFN','Ravi'),ln=g('ELN','Annapureddy'),ti=g('ETI','Accounts Payable | FinOps'),
+        su=g('ESU',''),em=g('EEM','raviannapureddy06@gmail.com'),ph=g('EPH','+91 9705981180'),
+        lo=g('ELO','Hyderabad, Telangana'),li=g('ELI','linkedin.com/in/raviannapureddy'),gh=g('EGH','github.com/Aravireddy');
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${fn} ${ln} Resume</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@300;400&display=swap');
+@page{size:A4;margin:16mm 18mm}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Mono',monospace;color:#111;background:#fff;font-size:8.5pt;line-height:1.6}
+.bar{height:4px;background:linear-gradient(90deg,#c9a84c,#e8c97a);margin-bottom:18pt}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1pt solid #111;padding-bottom:12pt;margin-bottom:14pt}
+.nm{font-family:'Cormorant Garamond',serif;font-size:28pt;font-weight:700;line-height:.9}
+.nm span{display:block;font-weight:300;font-style:italic;color:#8a6c20;font-size:.55em;letter-spacing:.1em}
+.jt{font-family:'Barlow Condensed',sans-serif;font-size:7pt;letter-spacing:.22em;text-transform:uppercase;color:#6a6050;margin-top:5pt}
+.ct{text-align:right;font-size:7pt;line-height:1.9;color:#7a7060}
+.ct a{color:#8a6c20;text-decoration:none}
+.s{margin-bottom:12pt}
+.sl{font-family:'Barlow Condensed',sans-serif;font-size:6pt;letter-spacing:.32em;text-transform:uppercase;color:#8a6c20;font-weight:600;display:flex;align-items:center;gap:8pt;margin-bottom:7pt}
+.sl::after{content:'';flex:1;height:.5pt;background:#d4c9a8}
+.sm{font-family:'Cormorant Garamond',serif;font-size:9.5pt;line-height:1.65;font-style:italic;border-left:2pt solid #c9a84c;padding-left:9pt}
+.jb{display:flex;gap:10pt;margin-bottom:10pt;page-break-inside:avoid}
+.jm{min-width:75pt;text-align:right}
+.jd{font-size:6pt;color:#8a8070;text-transform:uppercase;letter-spacing:.1em}
+.jc{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:7.5pt;color:#8a6c20;margin-top:2pt}
+.jtt{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:10.5pt;margin-bottom:2pt}
+.jde{font-size:7pt;line-height:1.7}
+.tgs{display:flex;flex-wrap:wrap;gap:3pt;margin-top:4pt}
+.tg{font-family:'Barlow Condensed',sans-serif;font-size:5.5pt;letter-spacing:.1em;text-transform:uppercase;padding:1pt 5pt;border:.5pt solid #d4c9a8;color:#8a8070}
+.skr{display:flex;gap:14pt;flex-wrap:wrap}
+.skg h4{font-family:'Barlow Condensed',sans-serif;font-size:5.5pt;letter-spacing:.22em;text-transform:uppercase;color:#8a6c20;margin-bottom:3pt;font-weight:600}
+.skg p{font-size:7pt;line-height:1.75}
+.edu{display:flex;justify-content:space-between;padding:5pt 0;border-bottom:.5pt dashed #d4c9a8}
+.edu:last-child{border-bottom:none}
+.edg{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:9.5pt}
+.eds{font-size:6pt;color:#7a7060;margin-top:1pt}
+.edy{font-family:'Barlow Condensed',sans-serif;font-size:6pt;color:#8a6c20;align-self:center}
+.ft{margin-top:14pt;padding-top:6pt;border-top:.5pt solid #d4c9a8;font-size:5pt;color:#bbb;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+</style></head><body>
+<div class="bar"></div>
+<div class="hdr">
+  <div><div class="nm">${fn} <span>${ln}</span></div><div class="jt">${ti}</div></div>
+  <div class="ct"><div>${ph}</div><div><a href="mailto:${em}">${em}</a></div><div>${lo}</div><div>${li}</div><div><a href="https://${gh}">${gh}</a></div></div>
+</div>
+<div class="s"><div class="sl">Professional Summary</div><p class="sm">${su}</p></div>
+<div class="s"><div class="sl">Work Experience</div>
+${EXPS.map(ex=>`<div class="jb"><div class="jm"><div class="jd">${ex.date}</div><div class="jc">${ex.company}</div></div><div><div class="jtt">${ex.title}</div><div class="jde">${ex.desc}</div><div class="tgs">${ex.tags.map(t=>`<span class="tg">${t}</span>`).join('')}</div></div></div>`).join('')}
+</div>
+<div class="s"><div class="sl">Key Skills</div>
+<div class="skr">
+<div class="skg"><h4>Accounts Payable</h4><p>Invoice Processing · 2-Way/3-Way Matching · AP Aging · GRIR Reconciliation</p></div>
+<div class="skg"><h4>ERP &amp; Systems</h4><p>SAP · Oracle · Invoice Workflow Tools</p></div>
+<div class="skg"><h4>MS Excel</h4><p>VLOOKUP · XLOOKUP · Pivot Tables · SUMIFS</p></div>
+<div class="skg"><h4>Compliance</h4><p>SOP Adherence · SLA/TAT · Internal Controls · Month-End Close</p></div>
+<div class="skg"><h4>Web Dev &amp; AI</h4><p>HTML5 · CSS3 · React · Anthropic AI Certificate</p></div>
+</div></div>
+<div class="s"><div class="sl">Education</div>
+<div class="edu"><div><div class="edg">MBA – Finance (Pursuing)</div><div class="eds">NMIMS – Narsee Monjee Institute of Management Studies</div></div><div class="edy">2025–Present</div></div>
+<div class="edu"><div><div class="edg">B.Com – Computers</div><div class="eds">Acharya Nagarjuna University, Guntur</div></div><div class="edy">2023</div></div>
+</div>
+<div class="ft">${fn} ${ln} · Accounts Payable &amp; FinOps Professional · Hyderabad, India</div>
+</body></html>`);
+  win.document.close();win.focus();
+  setTimeout(()=>{win.print();win.close();},700);
+}
+
+/* ── MODAL ── */
+function renderExpEditor(){
+  const el=document.getElementById('EEL');if(!el)return;
+  el.innerHTML=EXPS.map((ex,i)=>`
+    <div class="expbox">
+      <div class="exphdr">
+        <span class="expnum">Job ${i+1}</span>
+        ${EXPS.length>1?`<button class="rmbtn" onclick="rmExp(${i})">✕ Remove</button>`:''}
+      </div>
+      <div class="fr">
+        <div class="fg"><label class="fl">Title</label><input class="fi" id="ET${i}" value="${ex.title}"/></div>
+        <div class="fg"><label class="fl">Company</label><input class="fi" id="EC${i}" value="${ex.company}"/></div>
+      </div>
+      <div class="fg"><label class="fl">Date</label><input class="fi" id="ED${i}" value="${ex.date}"/></div>
+      <div class="fg"><label class="fl">Description</label><textarea class="fta" id="EDE${i}" rows="3">${ex.desc}</textarea></div>
+      <div class="fg"><label class="fl">Tags (comma separated)</label><input class="fi" id="ETG${i}" value="${ex.tags.join(', ')}"/></div>
+    </div>`).join('');
+}
+function addExp(){
+  EXPS.push({title:'New Role',company:'Company',date:'20XX–Present',desc:'Describe your role here.',tags:['Tag1']});
+  renderExpEditor();
+}
+function rmExp(i){EXPS.splice(i,1);renderExpEditor();}
+function openModal(){
+  document.getElementById('MOV').classList.add('open');
+  document.getElementById('PWI').value='';
+  document.getElementById('PWE').style.display='none';
+  document.getElementById('SPW').classList.add('active');
+  document.getElementById('SED').classList.remove('active');
+  renderExpEditor();
+  setTimeout(()=>document.getElementById('PWI').focus(),100);
+}
+function closeModal(){document.getElementById('MOV').classList.remove('open');}
+function checkPw(){
+  if(document.getElementById('PWI').value===PASS){
+    document.getElementById('SPW').classList.remove('active');
+    document.getElementById('SED').classList.add('active');
+    document.getElementById('PWE').style.display='none';
+  } else document.getElementById('PWE').style.display='block';
+}
+function saveAll(){
+  EXPS=EXPS.map((_,i)=>({
+    title:document.getElementById('ET'+i)?.value||'',
+    company:document.getElementById('EC'+i)?.value||'',
+    date:document.getElementById('ED'+i)?.value||'',
+    desc:document.getElementById('EDE'+i)?.value||'',
+    tags:(document.getElementById('ETG'+i)?.value||'').split(',').map(t=>t.trim()).filter(Boolean)
+  }));
+  const fn=g('EFN','Ravi'),ln=g('ELN','Annapureddy'),ti=g('ETI',''),su=g('ESU',''),
+        em=g('EEM',''),ph=g('EPH',''),lo=g('ELO',''),li=g('ELI',''),gh=g('EGH','');
+  document.getElementById('HN').innerHTML=`${fn}<strong>Accounts Payable · FinOps · Finance</strong>`;
+  document.getElementById('HS').innerHTML=`${lo} &nbsp;·&nbsp; ${em}`;
+  document.getElementById('RN').innerHTML=`${fn}<span>${ln}</span>`;
+  document.getElementById('RT').textContent=ti;
+  document.getElementById('RS').textContent=su;
+  document.getElementById('RC').innerHTML=`<div>${ph}</div><div><a href="mailto:${em}">${em}</a></div><div>${lo}</div><div>${li}</div><div><a href="https://${gh}" target="_blank">${gh}</a></div>`;
+  buildExp();
+  closeModal();
+}
+document.getElementById('MOV').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+</script>
+</body>
+</html>
